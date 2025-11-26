@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Note Pro</title>
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/512/3075/3075908.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- jsPDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js" type="module"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js" type="module"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Mobile Header -->
+        <div class="mobile-header">
+            <div class="logo">
+                <i class="fa-solid fa-pen-fancy"></i>
+                <span>Word Note Pro</span>
+            </div>
+            <button id="mobileMenuBtn" class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Side Panel -->
+        <div class="mobile-side-panel" id="mobileSidePanel">
+            <div class="panel-header">
+                <button id="closePanelBtn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="panel-content">
+                <button id="newTabBtn" class="panel-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>New Tab</span>
+                </button>
+
+                <button id="restoreTabBtn" class="panel-btn">
+                    <i class="fa-solid fa-trash-arrow-up"></i>
+                    <span>Restore Tab</span>
+                </button>
+
+                <button id="clearBtn" class="panel-btn">
+                    <i class="fa-solid fa-eraser"></i>
+                    <span>Clear</span>
+                </button>
+
+                <div class="divider"></div>
+
+                <button id="saveBtn" class="panel-btn">
+                    <i class="fa-solid fa-file-export"></i>
+                    <span>Save as .txt</span>
+                </button>
+
+                <button id="importBtn" class="panel-btn">
+                    <i class="fa-solid fa-file-import"></i>
+                    <span>Import .txt</span>
+                </button>
+
+                <button id="savePdfBtn" class="panel-btn">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>Save as PDF</span>
+                </button>
+
+                <button id="transferTabBtn" class="panel-btn">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span>Transfer Tab</span>
+                </button>
+
+                <div class="divider"></div>
+
+                <div class="theme-toggle">
+                    <span>Theme</span>
+                    <button id="themeToggleBtn">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+
+                <div class="font-size-control">
+                    <span>Font Size</span>
+                    <div class="font-size-buttons">
+                        <button id="decreaseFontBtn" title="Decrease Font Size">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+                        <span id="currentFontSize">15pt</span>
+                        <button id="increaseFontBtn" title="Increase Font Size">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button id="showShortcutsBtn" class="panel-btn">
+                    <i class="fa-solid fa-keyboard"></i>
+                    <span>Shortcuts</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Desktop Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-pen-fancy"></i>
+                <span>Word Note Pro</span>
+                <button id="toggleSidebarBtn" class="toggle-sidebar-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-actions">
+                <button id="desktopNewTabBtn" class="sidebar-btn" title="New Tab (Alt+T)">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>New Tab</span>
+                </button>
+
+                <button id="desktopRestoreTabBtn" class="sidebar-btn" title="Restore Closed Tab (Alt+Shift+T)">
+                    <i class="fa-solid fa-trash-arrow-up"></i>
+                    <span>Restore Tab</span>
+                </button>
+
+                <button id="desktopClearBtn" class="sidebar-btn" title="Clear Document">
+                    <i class="fa-solid fa-eraser"></i>
+                    <span>Clear</span>
+                </button>
+
+                <div class="divider"></div>
+
+                <button id="desktopSaveBtn" class="sidebar-btn" title="Save as Text File">
+                    <i class="fa-solid fa-file-export"></i>
+                    <span>Save as .txt</span>
+                </button>
+
+                <button id="desktopImportBtn" class="sidebar-btn" title="Import Text File">
+                    <i class="fa-solid fa-file-import"></i>
+                    <span>Import .txt</span>
+                </button>
+
+                <button id="desktopSavePdfBtn" class="sidebar-btn" title="Export as PDF">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>Save as PDF</span>
+                </button>
+
+                <button id="desktopTransferTabBtn" class="sidebar-btn" title="Transfer Tab">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span>Transfer Tab</span>
+                </button>
+
+                <div class="divider"></div>
+
+                <div class="theme-toggle">
+                    <span>Theme</span>
+                    <button id="desktopThemeToggleBtn">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+
+                <div class="font-size-control">
+                    <span>Font Size</span>
+                    <div class="font-size-buttons">
+                        <button id="desktopDecreaseFontBtn" title="Decrease Font Size">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+                        <span id="desktopCurrentFontSize">15pt</span>
+                        <button id="desktopIncreaseFontBtn" title="Increase Font Size">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="desktopShowShortcutsBtn" class="help-link" title="Keyboard Shortcuts">
+                    <i class="fa-solid fa-keyboard"></i>
+                    <span>Shortcuts</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Tabs Section -->
+            <div class="tabs-container">
+                <div class="tabs" id="tabs">
+                    <!-- Tabs will be added dynamically here -->
+                </div>
+                <button id="addTabBtn" title="Add New Tab">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="toolbar-wrapper">
+                <div class="toolbar">
+                    <div class="toolbar-group">
+                        <button class="toolbar-btn" id="boldBtn" onclick="boldText()" title="Bold (Ctrl+B)">
+                            <i class="fa-solid fa-bold"></i>
+                        </button>
+
+                        <button class="toolbar-btn" id="italicBtn" onclick="italicText()" title="Italic (Ctrl+I)">
+                            <i class="fa-solid fa-italic"></i>
+                        </button>
+
+                        <button class="toolbar-btn" id="underlineBtn" onclick="underlineText()" title="Underline (Ctrl+U)">
+                            <i class="fa-solid fa-underline"></i>
+                        </button>
+
+                        <button class="toolbar-btn" id="strikethroughBtn" onclick="strikethroughText()"
+                            title="Strikethrough">
+                            <i class="fa-solid fa-strikethrough"></i>
+                        </button>
+                    </div>
+
+                    <div class="toolbar-group">
+                        <button class="toolbar-btn" id="alignLeftBtn" onclick="alignLeft()" title="Align Left">
+                            <i class="fa-solid fa-align-left"></i>
+                        </button>
+
+                        <button class="toolbar-btn" id="alignCenterBtn" onclick="alignCenter()" title="Align Center">
+                            <i class="fa-solid fa-align-center"></i>
+                        </button>
+
+                        <button class="toolbar-btn" id="alignRightBtn" onclick="alignRight()" title="Align Right">
+                            <i class="fa-solid fa-align-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="toolbar-group">
+                        <button class="toolbar-btn" id="listBtn" onclick="insertList()" title="Bullet List">
+                            <i class="fa-solid fa-list-ul"></i>
+                        </button>
+
+                        <button class="toolbar-btn" id="orderedListBtn" onclick="insertOrderedList()" title="Numbered List">
+                            <i class="fa-solid fa-list-ol"></i>
+                        </button>
+                    </div>
+
+                    <div class="toolbar-group">
+                        <button class="toolbar-btn" id="undoBtn" onclick="undoAction()" title="Undo (Ctrl+Z)">
+                            <i class="fa-solid fa-undo"></i>
+                        </button>
+
+                        <button class="toolbar-btn" id="redoBtn" onclick="redoAction()" title="Redo (Ctrl+Y)">
+                            <i class="fa-solid fa-redo"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Editor Section -->
+            <div id="editorContainer">
+                <!-- Editor Tabs will be added dynamically -->
+            </div>
+
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <div class="status-metrics">
+                    <div class="word-count">Words: <span id="wordCount">0</span></div>
+                    <div class="char-count">Characters: <span id="charCount">0</span></div>
+                    <div class="line-count">Lines: <span id="lineCount">0</span></div>
+                </div>
+                <div class="save-status" id="saveStatus">All changes saved</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shortcuts Modal -->
+    <div id="shortcutsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Keyboard Shortcuts</h2>
+                <button id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="shortcuts-grid">
+                    <div class="shortcut-item">
+                        <div class="shortcut-keys"><kbd>Alt</kbd> + <kbd>T</kbd></div>
+                        <div class="shortcut-desc">New Tab</div>
+                    </div>
+                    <div class="shortcut-item">
+                        <div class="shortcut-keys"><kbd>Alt</kbd> + <kbd>W</kbd></div>
+                        <div class="shortcut-desc">Close Tab</div>
+                    </div>
+                    <div class="shortcut-item">
+                        <div class="shortcut-keys"><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd></div>
+                        <div class="shortcut-desc">Restore Closed Tab</div>
+                    </div>
+                    <div class="shortcut-item">
+                        <div class="shortcut-keys"><kbd>Alt</kbd> + <kbd>+</kbd></div>
+                        <div class="shortcut-desc">Increase Font Size</div>
+                    </div>
+                    <div class="shortcut-item">
+                        <div class="shortcut-keys"><kbd>Alt</kbd> + <kbd>-</kbd></div>
+                        <div class="shortcut-desc">Decrease Font Size</div>
+                    </div>
+                    <div class="shortcut-item">
+                        <div class="shortcut-keys"><kbd>Ctrl</kbd> + <kbd>B</kbd></div>
+                        <div class="shortcut-desc">Bold</div>
+                    </div>
+                    <div class="shortcut-item">
+                        <div class="shortcut-keys"><kbd>Ctrl</kbd> + <kbd>I</kbd></div>
+                        <div class="shortcut-desc">Italic</div>
+                    </div>
+                    <div class="shortcut-item">
+                        <div class="shortcut-keys"><kbd>Ctrl</kbd> + <kbd>U</kbd></div>
+                        <div class="shortcut-desc">Underline</div>
+                    </div>
+                    <div class="shortcut-item">
+                        <div class="shortcut-keys"><kbd>Ctrl</kbd> + <kbd>Z</kbd></div>
+                        <div class="shortcut-desc">Undo</div>
+                    </div>
+                    <div class="shortcut-item">
+                        <div class="shortcut-keys"><kbd>Ctrl</kbd> + <kbd>Y</kbd></div>
+                        <div class="shortcut-desc">Redo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transfer Tab Modal -->
+    <div id="transferTabModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Transfer Tab</h2>
+                <button id="closeTransferModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+                        <div class="modal-body">
+                <div id="generateCodeSection">
+                    <p>Generate a code to transfer this tab to another device or browser.</p>
+                    <p>The code will be valid for 15 minutes.</p>
+                    <button id="generateCodeBtn" class="action-btn">Generate Transfer Code</button>
+                    <div id="generatedCodeDisplay" class="code-display" style="display: none;">
+                        <p>Your transfer code:</p>
+                        <div class="code-box">
+                            <span id="transferCode"></span>
+                            <button id="copyCodeBtn" title="Copy to clipboard">
+                                <i class="fa-solid fa-copy"></i>
+                            </button>
+                        </div>
+                        <p class="code-expiry">Code expires in 15 Minutes</p>
+                    </div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div id="receiveCodeSection">
+                    <p>Enter a transfer code to receive a tab from another device.</p>
+                    <div class="code-input-container">
+                        <input type="number" id="codeInput" placeholder="Enter 4-digit code" maxlength="4" inputmode="numeric" pattern="[0-9]*">
+                        <button id="receiveTabBtn" class="action-btn">Receive Tab</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Overlay for mobile side panel -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Custom JS -->
+    <script src="app.js" type="module"></script>
+</body>
+
+</html>
